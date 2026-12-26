@@ -1,2 +1,4 @@
-# deutsch-mit-liebe
-Немецкий по любви · kostenlose interaktive Deutschmaterialien
+# Немецкий по любви
+Авторские интерактивные материалы по немецкому языку.
+
+[Открыть библиотеку](https://k-alessja.github.io/deutsch-mit-liebe/)
