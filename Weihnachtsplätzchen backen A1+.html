@@ -54,6 +54,60 @@ dialog{border:0;border-radius:20px;padding:24px;width:min(850px,93vw);max-height
 @media(min-width:950px) and (max-height:740px){#kitchen{min-height:0}.searchbar{padding:7px 18px}.searchbar p{font-size:13px}}
 @media(max-width:850px){#slide.searchmode{min-height:300px;align-self:start}#kitchen{height:auto;min-height:0;aspect-ratio:2.2;--radius:65px}.searchbar{width:63%;top:2%;padding:5px 7px;border-radius:8px}.searchbar strong{font-size:20px}.searchbar p{font-size:10px;min-height:0}.searchscore{font-size:11px;top:2%;right:1%;padding:4px 6px}.searchcontrols{left:1%;top:2%}.searchcontrols button{font-size:10px;padding:4px 6px}}
 @media(max-width:420px){#slide.searchmode{min-height:210px}#kitchen{aspect-ratio:2.2;--radius:52px}.searchbar .small-label{font-size:9px}.searchbar strong{font-size:17px}.searchbar p{font-size:9px}.searchcontrols button{font-size:9px}}
+
+/* Automatic portrait/mobile adaptation. Desktop keeps the original composition and cover fit. */
+@media(max-width:850px){
+ body{font-size:16px;line-height:1.48}
+ #app{width:100%;max-width:100%;min-height:100dvh;height:auto;padding:10px;display:flex;flex-direction:column;gap:9px}
+ header{gap:4px 10px;justify-content:space-between;font-size:11px;letter-spacing:.2px}
+ header .brand{font-size:12px}
+ #slide,#slide.dense{display:flex;flex-direction:column;align-items:stretch;min-height:0;overflow:visible}
+ #slide>.copy,#slide>.art{min-width:0}
+ .art{order:-1;overflow:hidden;border-radius:22px 22px 0 0;padding:0;min-height:0;background:#f4e3c9}
+ .art img{width:100%;height:auto;max-height:none;max-width:100%;object-fit:contain;object-position:center}
+ .copy{padding:16px;justify-content:flex-start;overflow:visible;border-radius:0 0 22px 22px}
+ .copy:before{display:none}
+ .copy>*{flex-shrink:0}
+ h1{font-size:clamp(28px,7vw,41px);overflow-wrap:anywhere}
+ h2{font-size:clamp(26px,6.6vw,36px);overflow-wrap:anywhere}
+ .word,.seq button,.choice,.check,.print,.link,.tabs button,.row select{min-height:44px}
+ .word,.seq button,.choice,.panel,.prompt{overflow-wrap:anywhere}
+ .tabs{flex-wrap:wrap}
+ .row>span,.row>select{min-width:0}
+ .notes,.feedback{font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+ footer{position:sticky;bottom:0;z-index:20;background:#203d33;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:5px;width:100%;padding:7px 0 max(7px,env(safe-area-inset-bottom))}
+ footer .center{justify-content:center;font-size:12px;white-space:nowrap}
+ footer .tools{order:initial;width:auto;display:flex;justify-content:center}
+ footer .nav,footer .small{font-size:14px;padding:8px 9px;min-height:44px;white-space:nowrap}
+ footer .progress{display:none}
+ dialog{padding:15px;width:calc(100vw - 20px)}
+ .dlg-head{flex-wrap:wrap}
+ #slide.searchmode{display:flex;flex-direction:column;min-height:0;align-self:stretch;padding:7px;gap:7px;overflow:visible}
+ #searchHud{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;min-width:0}
+ #searchHud .searchbar{position:static;transform:none;width:auto;min-width:0;padding:8px 10px;border-radius:10px;box-shadow:none;pointer-events:auto;grid-column:1/-1;grid-row:1}
+ #searchHud .searchbar strong{font-size:28px;overflow-wrap:anywhere}
+ #searchHud .searchbar p{font-size:13px;line-height:1.3;min-height:0}
+ #searchHud .searchbar .small-label{font-size:11px}
+ #searchHud .searchcontrols{position:static;display:flex;flex-wrap:wrap;align-items:center;grid-row:2;grid-column:1;gap:5px}
+ #searchHud .searchcontrols button{font-size:13px;padding:7px 8px;min-height:44px}
+ #searchHud .searchscore{position:static;justify-self:end;grid-row:2;grid-column:2;font-size:14px;padding:8px;white-space:nowrap}
+ #zoomKitchen{display:block}
+ #searchViewport{width:100%;display:block;flex:none;min-height:0;overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;border-radius:12px}
+ #kitchen{display:block;width:100%;max-width:none;height:auto;min-height:0;aspect-ratio:1860/799;border-radius:0;--radius:64px;touch-action:pan-x pan-y}
+ #kitchen>img{object-fit:contain}
+ #searchViewport.zoomed #kitchen{width:260%}
+ #searchViewport.zoomed #kitchen .hit{min-width:24px;min-height:24px}
+ #searchViewport.zoomed #kitchen{--radius:95px}
+}
+@media(max-width:420px){
+ #app{padding:8px}
+ .copy{padding:14px}
+ .grid,.vocab,.recipe,.seq,.choices{grid-template-columns:minmax(0,1fr)}
+ .row{grid-template-columns:minmax(0,1fr) minmax(110px,1fr);gap:7px;font-size:15px}
+ footer .nav,footer .small{font-size:13px;padding:8px 7px}
+ #searchHud .searchcontrols button{padding:6px;font-size:12px}
+}
+@media print{#searchHud{display:none!important}.copy{overflow:visible!important}}
 </style></head>
 <body><main id="app"><header><div class="mast">Weihnachtsbäckerei · A1+</div><div class="brand">Немецкий по любви von @tg_deutsch</div><div id="time">25 Min.</div></header>
 <section id="slide" aria-live="polite"></section>
@@ -88,7 +142,7 @@ const targets=[["das Mehl", 108, 367, 270, 516], ["der Vanillezucker", 303, 276,
 function newGame(){
  let order=targets.map((_,i)=>i);
  for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
- state.game={order,pos:0,found:[],busy:false,bright:false};
+ state.game={order,pos:0,found:[],busy:false,bright:false,zoom:false};
 }
 function gameScreen(){
  if(!state.game)newGame();
@@ -107,8 +161,35 @@ function tryHit(i,btn){
  setTimeout(()=>{if(state.game!==g)return;g.busy=false;g.pos++;if(state.idx===4){let word=document.getElementById('searchWord'),f=document.getElementById('searchFeedback');if(word&&f){word.textContent=g.pos>=targets.length?'Alles gefunden!':targets[g.order[g.pos]][0];f.textContent=g.pos>=targets.length?'Sehr gut! Jetzt können Sie weiter.':'Finden Sie den nächsten Gegenstand.'}}},600);
 }
 
+function arrangeSearch(){
+ const slide=document.getElementById('slide'),k=document.getElementById('kitchen');
+ if(!k)return;
+ const hud=document.createElement('div');hud.id='searchHud';
+ const controls=k.querySelector('.searchcontrols'),bar=k.querySelector('.searchbar'),score=k.querySelector('.searchscore');
+ const viewport=document.createElement('div');viewport.id='searchViewport';
+ const zoom=document.createElement('button');zoom.id='zoomKitchen';zoom.type='button';
+ zoom.setAttribute('aria-pressed',String(!!state.game.zoom));zoom.textContent=state.game.zoom?'Ganzes Bild':'Bild vergrößern';
+ controls.append(zoom);
+ hud.append(controls,bar,score);viewport.append(k);slide.replaceChildren(hud,viewport);
+ viewport.classList.toggle('zoomed',!!state.game.zoom);
+ zoom.addEventListener('click',()=>{
+  let next=!state.game.zoom;
+  state.game.zoom=next;viewport.classList.toggle('zoomed',next);
+  zoom.setAttribute('aria-pressed',String(next));zoom.textContent=next?'Ganzes Bild':'Bild vergrößern';
+  // Pan the magnified image horizontally; exit returns to an entire, uncropped view.
+  viewport.scrollLeft=0;
+ });
+ const feedback=document.getElementById('searchFeedback');
+ if(state.game.pos===0&&!state.game.busy&&!state.game.found.length){
+  feedback.textContent=matchMedia('(pointer:coarse)').matches
+   ?'Tippen Sie auf die Küche. Bei Bedarf vergrößern und seitlich wischen.'
+   :'Bewegen Sie die Maus über die Küche und klicken Sie.';
+ }
+}
+
+
 function render(){const i=state.idx;let body='';
-if(i===4){document.getElementById('slide').className='searchmode';document.getElementById('slide').innerHTML=gameScreen();const k=document.getElementById('kitchen');k.addEventListener('pointermove',setLight);k.addEventListener('pointerdown',setLight);document.getElementById('counter').textContent='5 / 9';document.getElementById('progress').style.width=(5/9*100)+'%';document.getElementById('back').disabled=false;document.getElementById('next').textContent='Weiter ›';document.getElementById('time').textContent='2 Min. · 25 Min. gesamt';return;}
+if(i===4){document.getElementById('slide').className='searchmode';document.getElementById('slide').innerHTML=gameScreen();if(matchMedia('(max-width:850px)').matches)arrangeSearch();const k=document.getElementById('kitchen');k.addEventListener('pointermove',setLight);k.addEventListener('pointerdown',setLight);document.getElementById('counter').textContent='5 / 9';document.getElementById('progress').style.width=(5/9*100)+'%';document.getElementById('back').disabled=false;document.getElementById('next').textContent='Weiter ›';document.getElementById('time').textContent='2 Min. · 25 Min. gesamt';return;}
 const oldIdx=i>4?i-1:i;
 switch(oldIdx){
 case 0:body='<div class="kicker">01 · Einstieg · 1 Minute</div><h1>Weihnachtsplätzchen<br>backen</h1><p class="question">Was backen Sie gern?</p><p>Backen Sie lieber Kuchen oder Plätzchen?</p><p>Was möchten Sie mit Ihrer Tochter backen?</p><div class="prompt">Ich backe gern …<br>Ich möchte mit meiner Tochter … backen.</div><p class="notes">Unser Ziel: ein Rezept verstehen und selbst erklären.</p>';break;
@@ -127,5 +208,9 @@ document.getElementById('counter').textContent=(i+1)+' / 9';document.getElementB
 }
 function showWords(){document.getElementById('modalTitle').textContent='Wörter zum Backen';document.getElementById('modalBody').innerHTML='<div class="vocab">'+[...ingredients,...verbs,...extra].map(([de,ru])=>'<div class="word">'+de+'<small>'+ru+'</small></div>').join('')+'</div>';document.getElementById('modal').showModal()}
 
-document.getElementById('back').onclick=()=>{if(state.idx>0){state.idx--;render();window.scrollTo(0,0)}};document.getElementById('next').onclick=()=>{state.idx=(state.idx+1)%9;render();window.scrollTo(0,0)};document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||['SELECT','INPUT','BUTTON','TEXTAREA'].includes(document.activeElement.tagName))return;if(e.key==='ArrowRight')document.getElementById('next').click();if(e.key==='ArrowLeft')document.getElementById('back').click()});render();
+document.getElementById('back').onclick=()=>{if(state.idx>0){state.idx--;render();window.scrollTo(0,0)}};document.getElementById('next').onclick=()=>{state.idx=(state.idx+1)%9;render();window.scrollTo(0,0)};document.addEventListener('keydown',e=>{if(document.querySelector('dialog[open]')||['SELECT','INPUT','BUTTON','TEXTAREA'].includes(document.activeElement.tagName))return;if(e.key==='ArrowRight')document.getElementById('next').click();if(e.key==='ArrowLeft')document.getElementById('back').click()});
+const mobileLayout=matchMedia('(max-width:850px)');
+const onLayoutChange=()=>{if(state.idx===4)render()};
+if(mobileLayout.addEventListener)mobileLayout.addEventListener('change',onLayoutChange);else if(mobileLayout.addListener)mobileLayout.addListener(onLayoutChange);
+render();
 </script></body></html>
